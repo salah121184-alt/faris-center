@@ -5,9 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="./icon.png" />
+    <script>
+      // A phone may keep an old copy of this page whose files are gone after an update: fetch the page again, once.
+      function fresh() {
+        var q = new URLSearchParams(location.search), last = Number(q.get('v')) || 0;
+        if (Date.now() - last < 60000) return show('الصفحة مافتحتش. اقفل الصفحة وافتح اللينك تاني.');
+        q.set('v', Date.now()); location.replace(location.pathname + '?' + q + location.hash);
+      }
+      function show(text) {
+        var r = document.getElementById('root');
+        if (r && !r.childElementCount) { var p = document.createElement('p'); p.style.cssText = 'padding:24px;font:18px sans-serif;text-align:center'; p.textContent = text; r.appendChild(p); }
+      }
+      addEventListener('error', function (e) {
+        if (e.target && e.target.tagName === 'SCRIPT') return fresh();
+        if (e.message) setTimeout(function () { show('حصل خطأ، ابعت صورة للرسالة دي: ' + e.message); }, 300);
+      }, true);
+    </script>
     <title>Dr. Faris Medical Center</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" />
-    <script type="module" crossorigin src="./assets/index-BTkgqv5N.js"></script>
+    <script type="module" crossorigin src="./assets/index-CzOHhw0L.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Dx1NE0Nz.css">
   </head>
   <body><div id="root"></div></body>
